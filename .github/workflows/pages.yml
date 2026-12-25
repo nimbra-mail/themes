@@ -18,8 +18,6 @@ jobs:
           node-version: 22
       # Refuses a theme with a wrong color or text that is hard to read.
       - run: node build.mjs
-        env:
-          BASE_PATH: /${{ github.event.repository.name }}/
       - if: github.event_name == 'push'
         uses: actions/upload-pages-artifact@v3
         with:

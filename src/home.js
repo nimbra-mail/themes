@@ -1,6 +1,6 @@
 import { hearts } from './community.js';
 import { replica } from './replica.js';
-import { $, onScheme, scheme } from './shared.js';
+import { $, chosen, onScheme, scheme } from './shared.js';
 
 const grid = $('grid');
 const cards = [...grid.children];
@@ -38,7 +38,7 @@ $('clear').addEventListener('click', () => {
 for (const button of document.querySelectorAll('[data-sort]')) {
   button.addEventListener('click', () => {
     sort = button.dataset.sort;
-    for (const other of document.querySelectorAll('[data-sort]')) other.setAttribute('aria-pressed', String(other === button));
+    chosen(document.querySelectorAll('[data-sort]'), button);
     draw();
   });
 }
