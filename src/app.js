@@ -8,7 +8,9 @@ const el = (tag, className, text) => {
   return node;
 };
 
-const themes = await (await fetch('/themes.json')).json();
+// Where the site is: the root of its own domain, or a folder (GitHub Pages).
+const BASE = new URL('.', import.meta.url).pathname;
+const themes = await (await fetch(`${BASE}themes.json`)).json();
 const saved = (key, value) => {
   try {
     if (value === undefined) return localStorage.getItem(key);
@@ -19,6 +21,7 @@ const saved = (key, value) => {
   return null;
 };
 
+let hush;
 let side = saved('side') ?? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
 let kind = 'all';
 let worn = null; // { slug?, theme }: slug only for one of the gallery's, as it is there
@@ -146,7 +149,7 @@ function about(slug, theme) {
   if (!theme.light || !theme.dark) words.append(` Made for ${theme.dark ? 'dark' : 'light'} only.`);
 }
 
-/* Addresses: /t/nord for the gallery's, /#t=… for one's own. */
+/* Addresses, under BASE: /t/nord for the gallery's, /#t=… for one's own. */
 
 const encode = (theme) => {
   const bytes = new TextEncoder().encode(JSON.stringify(JSON.parse(write(theme))));
@@ -156,7 +159,7 @@ const decode = (text) => {
   const bytes = Uint8Array.from(atob(text.replaceAll('-', '+').replaceAll('_', '/')), (c) => c.charCodeAt(0));
   return read(new TextDecoder().decode(bytes));
 };
-const address = () => (worn.slug ? `/t/${worn.slug}` : `/#t=${encode(worn.theme)}`);
+const address = () => (worn.slug ? `${BASE}t/${worn.slug}` : `${BASE}#t=${encode(worn.theme)}`);
 
 function fromAddress() {
   const own = location.hash.match(/^#t=([\w-]+)$/)?.[1];
@@ -167,14 +170,15 @@ function fromAddress() {
       say('This link holds no theme Nimbra can read, so here is one that works.');
     }
   }
-  const slug = location.pathname.match(/^\/t\/([\w-]+)/)?.[1];
-  const from = themes.find((t) => t.slug === slug) ?? themes[0];
+  const slug = location.pathname.slice(BASE.length).match(/^t\/([\w-]+)/)?.[1];
+  const known = themes.find((t) => t.slug === slug);
+  if (location.pathname !== BASE && !known) say('There is no theme at this address, so here is one that works.');
+  const from = known ?? themes[0];
   return { slug: from.slug, theme: clean(from) };
 }
 
 /* Copying */
 
-let hush;
 function say(words) {
   $('said').textContent = words;
   clearTimeout(hush);

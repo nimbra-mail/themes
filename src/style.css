@@ -1,8 +1,8 @@
-@font-face { font-family: Geist; src: url(/fonts/Geist-Regular.woff2) format('woff2'); font-weight: 400; font-display: swap; }
-@font-face { font-family: Geist; src: url(/fonts/Geist-Medium.woff2) format('woff2'); font-weight: 500; font-display: swap; }
-@font-face { font-family: Geist; src: url(/fonts/Geist-SemiBold.woff2) format('woff2'); font-weight: 600; font-display: swap; }
-@font-face { font-family: 'Geist Mono'; src: url(/fonts/GeistMono-Regular.woff2) format('woff2'); font-display: swap; }
-@font-face { font-family: 'Instrument Serif'; src: url(/fonts/InstrumentSerif-Regular.woff2) format('woff2'); font-display: swap; }
+@font-face { font-family: Geist; src: url(fonts/Geist-Regular.woff2) format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: Geist; src: url(fonts/Geist-Medium.woff2) format('woff2'); font-weight: 500; font-display: swap; }
+@font-face { font-family: Geist; src: url(fonts/Geist-SemiBold.woff2) format('woff2'); font-weight: 600; font-display: swap; }
+@font-face { font-family: 'Geist Mono'; src: url(fonts/GeistMono-Regular.woff2) format('woff2'); font-display: swap; }
+@font-face { font-family: 'Instrument Serif'; src: url(fonts/InstrumentSerif-Regular.woff2) format('woff2'); font-display: swap; }
 
 /* Every color here comes from the theme worn (theme.js); these stand until it is on. */
 :root {
@@ -56,9 +56,9 @@ h1 { font: 400 clamp(52px, 8.6vw, 128px)/.92 'Instrument Serif', serif; letter-s
 .tag { width: 11px; height: 11px; border-radius: 3px; margin: 0 3px; }
 .l1 .tag { background: var(--i4); } .l2 .tag { background: var(--i3); } .l3 .tag { background: var(--i1); } .l4 .tag { background: var(--i2); }
 .ic { flex: none; width: 17px; height: 17px; background: currentColor; mask: var(--m) center / contain no-repeat; }
-.ic[data-icon=inbox] { --m: url(/icons/inbox.svg); } .ic[data-icon=star] { --m: url(/icons/star.svg); }
-.ic[data-icon=clock] { --m: url(/icons/clock.svg); } .ic[data-icon=draft] { --m: url(/icons/draft.svg); }
-.ic[data-icon=done] { --m: url(/icons/done.svg); } .ic[data-icon=search] { --m: url(/icons/search.svg); }
+.ic[data-icon=inbox] { --m: url(icons/inbox.svg); } .ic[data-icon=star] { --m: url(icons/star.svg); }
+.ic[data-icon=clock] { --m: url(icons/clock.svg); } .ic[data-icon=draft] { --m: url(icons/draft.svg); }
+.ic[data-icon=done] { --m: url(icons/done.svg); } .ic[data-icon=search] { --m: url(icons/search.svg); }
 .list { border-right: 1px solid var(--line); padding: 16px 10px; min-width: 0; }
 .day { padding: 0 12px 8px; font-size: 13px; color: var(--text-3); }
 .mail { position: relative; padding: 9px 12px 10px 20px; border-radius: 9px; color: var(--text-2); }
