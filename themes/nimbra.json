@@ -1,0 +1,27 @@
+{
+  "name": "Nimbra",
+  "about": "Violet and rose, the one Nimbra opens with.",
+  "builtin": true,
+  "light": {
+    "background": "#ffffff",
+    "text": "#17161c",
+    "sidebar": "#f4f2ee",
+    "sidebar_text": "#17161c",
+    "accent": "#6e5cf6",
+    "gradient_end": "#ff7ab6",
+    "alert": "#e4528f",
+    "star": "#e58a2e",
+    "done": "#1faf7c"
+  },
+  "dark": {
+    "background": "#0e0e14",
+    "text": "#f5f3ef",
+    "sidebar": "#101017",
+    "sidebar_text": "#f5f3ef",
+    "accent": "#8b7cff",
+    "gradient_end": "#ff7ab6",
+    "alert": "#ff7ab6",
+    "star": "#ffb86b",
+    "done": "#5ee6b0"
+  }
+}

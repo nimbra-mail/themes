@@ -1,0 +1,27 @@
+{
+  "name": "Nord",
+  "about": "Polar Night with Frost, and Snow Storm by day.",
+  "builtin": true,
+  "light": {
+    "background": "#eceff4",
+    "text": "#2e3440",
+    "sidebar": "#e5e9f0",
+    "sidebar_text": "#2e3440",
+    "accent": "#5e81ac",
+    "gradient_end": "#81a1c1",
+    "alert": "#bf616a",
+    "star": "#d08770",
+    "done": "#7b9a62"
+  },
+  "dark": {
+    "background": "#2e3440",
+    "text": "#eceff4",
+    "sidebar": "#292e39",
+    "sidebar_text": "#eceff4",
+    "accent": "#88c0d0",
+    "gradient_end": "#81a1c1",
+    "alert": "#bf616a",
+    "star": "#d08770",
+    "done": "#a3be8c"
+  }
+}

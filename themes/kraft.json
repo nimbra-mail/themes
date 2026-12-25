@@ -1,0 +1,26 @@
+{
+  "name": "Kraft parcel",
+  "about": "Brown paper, string and a rubber stamp.",
+  "light": {
+    "background": "#e9d6b8",
+    "text": "#38240f",
+    "sidebar": "#d9c19c",
+    "sidebar_text": "#4a3016",
+    "accent": "#9a3412",
+    "gradient_end": "#b45309",
+    "alert": "#b3261e",
+    "star": "#8f5a00",
+    "done": "#4c6b22"
+  },
+  "dark": {
+    "background": "#2a1f15",
+    "text": "#f0dfc4",
+    "sidebar": "#1f160e",
+    "sidebar_text": "#dcc6a3",
+    "accent": "#e08e52",
+    "gradient_end": "#f0b36a",
+    "alert": "#f0705a",
+    "star": "#f2c063",
+    "done": "#a9c26b"
+  }
+}

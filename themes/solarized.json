@@ -1,0 +1,28 @@
+{
+  "name": "Solarized",
+  "about": "Sixteen measured colors, kept in balance.",
+  "palette_by": "Ethan Schoonover",
+  "source": "https://ethanschoonover.com/solarized/",
+  "light": {
+    "background": "#fdf6e3",
+    "text": "#073642",
+    "sidebar": "#eee8d5",
+    "sidebar_text": "#073642",
+    "accent": "#268bd2",
+    "gradient_end": "#2aa198",
+    "alert": "#dc322f",
+    "star": "#b58900",
+    "done": "#859900"
+  },
+  "dark": {
+    "background": "#002b36",
+    "text": "#eee8d5",
+    "sidebar": "#073642",
+    "sidebar_text": "#93a1a1",
+    "accent": "#268bd2",
+    "gradient_end": "#2aa198",
+    "alert": "#dc322f",
+    "star": "#b58900",
+    "done": "#859900"
+  }
+}

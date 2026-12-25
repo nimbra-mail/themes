@@ -1,0 +1,27 @@
+{
+  "name": "Gruvbox",
+  "about": "Retro and warm, led by its orange.",
+  "builtin": true,
+  "light": {
+    "background": "#fbf1c7",
+    "text": "#3c3836",
+    "sidebar": "#f2e5bc",
+    "sidebar_text": "#3c3836",
+    "accent": "#af3a03",
+    "gradient_end": "#fe8019",
+    "alert": "#cc241d",
+    "star": "#b57614",
+    "done": "#79740e"
+  },
+  "dark": {
+    "background": "#282828",
+    "text": "#ebdbb2",
+    "sidebar": "#1d2021",
+    "sidebar_text": "#ebdbb2",
+    "accent": "#fe8019",
+    "gradient_end": "#fe8019",
+    "alert": "#fb4934",
+    "star": "#fabd2f",
+    "done": "#b8bb26"
+  }
+}

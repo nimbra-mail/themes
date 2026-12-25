@@ -1,0 +1,27 @@
+{
+  "name": "Tokyo Night",
+  "about": "The lights of downtown Tokyo at night.",
+  "builtin": true,
+  "light": {
+    "background": "#e1e2e7",
+    "text": "#27438a",
+    "sidebar": "#d0d5e3",
+    "sidebar_text": "#27438a",
+    "accent": "#186de3",
+    "gradient_end": "#7aa2f7",
+    "alert": "#f52a65",
+    "star": "#8c6c3e",
+    "done": "#587539"
+  },
+  "dark": {
+    "background": "#1a1b26",
+    "text": "#c0caf5",
+    "sidebar": "#16161e",
+    "sidebar_text": "#c0caf5",
+    "accent": "#7aa2f7",
+    "gradient_end": "#7aa2f7",
+    "alert": "#f7768e",
+    "star": "#e0af68",
+    "done": "#9ece6a"
+  }
+}

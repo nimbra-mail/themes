@@ -1,0 +1,28 @@
+{
+  "name": "Dracula",
+  "about": "Dracula by night, Alucard by day.",
+  "palette_by": "Zeno Rocha",
+  "source": "https://draculatheme.com",
+  "light": {
+    "background": "#fffbeb",
+    "text": "#1f1f1f",
+    "sidebar": "#f3eedd",
+    "sidebar_text": "#1f1f1f",
+    "accent": "#644ac9",
+    "gradient_end": "#a3144d",
+    "alert": "#cb3a2a",
+    "star": "#a34d14",
+    "done": "#14710a"
+  },
+  "dark": {
+    "background": "#282a36",
+    "text": "#f8f8f2",
+    "sidebar": "#21222c",
+    "sidebar_text": "#f8f8f2",
+    "accent": "#bd93f9",
+    "gradient_end": "#ff79c6",
+    "alert": "#ff5555",
+    "star": "#ffb86c",
+    "done": "#50fa7b"
+  }
+}

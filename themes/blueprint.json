@@ -1,0 +1,26 @@
+{
+  "name": "Blueprint",
+  "about": "White pencil on cyanotype blue.",
+  "light": {
+    "background": "#eef4ff",
+    "text": "#0c2f7a",
+    "sidebar": "#dbe7ff",
+    "sidebar_text": "#143a8c",
+    "accent": "#1554d1",
+    "gradient_end": "#0e8fbf",
+    "alert": "#c2303c",
+    "star": "#b06f00",
+    "done": "#1b7f5c"
+  },
+  "dark": {
+    "background": "#0c3a8a",
+    "text": "#f2f7ff",
+    "sidebar": "#082d70",
+    "sidebar_text": "#dce9ff",
+    "accent": "#9fd0ff",
+    "gradient_end": "#ffffff",
+    "alert": "#ffa3a3",
+    "star": "#ffe08a",
+    "done": "#a5f0cf"
+  }
+}

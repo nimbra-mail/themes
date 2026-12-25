@@ -1,0 +1,28 @@
+{
+  "name": "Everforest",
+  "about": "Soft greens that go easy on the eyes.",
+  "palette_by": "sainnhe",
+  "source": "https://github.com/sainnhe/everforest",
+  "light": {
+    "background": "#fdf6e3",
+    "text": "#4c5a62",
+    "sidebar": "#efebd4",
+    "sidebar_text": "#5c6a72",
+    "accent": "#8da101",
+    "gradient_end": "#35a77c",
+    "alert": "#f85552",
+    "star": "#dfa000",
+    "done": "#35a77c"
+  },
+  "dark": {
+    "background": "#2d353b",
+    "text": "#d3c6aa",
+    "sidebar": "#232a2e",
+    "sidebar_text": "#d3c6aa",
+    "accent": "#a7c080",
+    "gradient_end": "#83c092",
+    "alert": "#e67e80",
+    "star": "#dbbc7f",
+    "done": "#83c092"
+  }
+}

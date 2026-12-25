@@ -1,0 +1,27 @@
+{
+  "name": "JetBrains",
+  "about": "The colors of the JetBrains IDEs.",
+  "builtin": true,
+  "light": {
+    "background": "#ffffff",
+    "text": "#000000",
+    "sidebar": "#f7f8fa",
+    "sidebar_text": "#000000",
+    "accent": "#3574f0",
+    "gradient_end": "#3574f0",
+    "alert": "#e55233",
+    "star": "#c27d04",
+    "done": "#208a3c"
+  },
+  "dark": {
+    "background": "#1e1f22",
+    "text": "#dfe1e5",
+    "sidebar": "#2b2d30",
+    "sidebar_text": "#dfe1e5",
+    "accent": "#548af7",
+    "gradient_end": "#3574f0",
+    "alert": "#db5c5c",
+    "star": "#d6ae58",
+    "done": "#5fad65"
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "name": "Mono",
+  "about": "Black, white and greys. Red only for what deletes.",
+  "builtin": true,
+  "light": {
+    "background": "#ffffff",
+    "text": "#0a0a0a",
+    "sidebar": "#fafafa",
+    "sidebar_text": "#0a0a0a",
+    "accent": "#171717",
+    "gradient_end": "#262626",
+    "alert": "#dc2626",
+    "star": "#737373",
+    "done": "#525252",
+    "sidebar_icons_plain": true
+  },
+  "dark": {
+    "background": "#000000",
+    "text": "#ededed",
+    "sidebar": "#0a0a0a",
+    "sidebar_text": "#ededed",
+    "accent": "#808080",
+    "gradient_end": "#262626",
+    "alert": "#e5484d",
+    "star": "#a1a1a1",
+    "done": "#8f8f8f",
+    "sidebar_icons_plain": true
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "name": "GitHub",
+  "about": "The page you already have open in another tab.",
+  "palette_by": "GitHub Primer",
+  "source": "https://primer.style",
+  "light": {
+    "background": "#ffffff",
+    "text": "#1f2328",
+    "sidebar": "#f6f8fa",
+    "sidebar_text": "#1f2328",
+    "accent": "#0969da",
+    "gradient_end": "#8250df",
+    "alert": "#cf222e",
+    "star": "#9a6700",
+    "done": "#1a7f37"
+  },
+  "dark": {
+    "background": "#0d1117",
+    "text": "#e6edf3",
+    "sidebar": "#010409",
+    "sidebar_text": "#e6edf3",
+    "accent": "#2f81f7",
+    "gradient_end": "#a371f7",
+    "alert": "#f85149",
+    "star": "#d29922",
+    "done": "#3fb950"
+  }
+}

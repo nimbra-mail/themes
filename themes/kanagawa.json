@@ -1,0 +1,28 @@
+{
+  "name": "Kanagawa",
+  "about": "Ink and indigo, after Hokusai’s wave.",
+  "palette_by": "rebelot",
+  "source": "https://github.com/rebelot/kanagawa.nvim",
+  "light": {
+    "background": "#f2ecbc",
+    "text": "#43436c",
+    "sidebar": "#e7dba0",
+    "sidebar_text": "#545464",
+    "accent": "#4d699b",
+    "gradient_end": "#624c83",
+    "alert": "#c84053",
+    "star": "#de9800",
+    "done": "#6f894e"
+  },
+  "dark": {
+    "background": "#1f1f28",
+    "text": "#dcd7ba",
+    "sidebar": "#16161d",
+    "sidebar_text": "#c8c093",
+    "accent": "#7e9cd8",
+    "gradient_end": "#957fb8",
+    "alert": "#e46876",
+    "star": "#e6c384",
+    "done": "#98bb6c"
+  }
+}

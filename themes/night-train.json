@@ -1,0 +1,26 @@
+{
+  "name": "Night train",
+  "about": "Green velvet seats and a reading lamp, somewhere past midnight.",
+  "light": {
+    "background": "#f1f4ec",
+    "text": "#1b2a22",
+    "sidebar": "#dfe7d8",
+    "sidebar_text": "#26392e",
+    "accent": "#1f6b4a",
+    "gradient_end": "#a87a12",
+    "alert": "#b3372f",
+    "star": "#a87a12",
+    "done": "#1f7a63"
+  },
+  "dark": {
+    "background": "#10211b",
+    "text": "#eee6cf",
+    "sidebar": "#0a1713",
+    "sidebar_text": "#d8d3b8",
+    "accent": "#e3b75a",
+    "gradient_end": "#5fb08a",
+    "alert": "#ee7b62",
+    "star": "#f0cf7c",
+    "done": "#7bcf9f"
+  }
+}

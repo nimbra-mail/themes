@@ -1,0 +1,17 @@
+{
+  "name": "Monokai",
+  "about": "Loud pink and lime on warm charcoal.",
+  "palette_by": "Wimer Hazenberg",
+  "source": "https://monokai.pro",
+  "dark": {
+    "background": "#272822",
+    "text": "#f8f8f2",
+    "sidebar": "#1e1f1c",
+    "sidebar_text": "#f8f8f2",
+    "accent": "#f92672",
+    "gradient_end": "#fd971f",
+    "alert": "#f92672",
+    "star": "#e6db74",
+    "done": "#a6e22e"
+  }
+}

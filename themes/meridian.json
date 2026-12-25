@@ -1,0 +1,27 @@
+{
+  "name": "Meridian",
+  "about": "Cool grey with steel blue and clay.",
+  "builtin": true,
+  "light": {
+    "background": "#f8f9fb",
+    "text": "#1b2330",
+    "sidebar": "#eef0f3",
+    "sidebar_text": "#1b2330",
+    "accent": "#3b608f",
+    "gradient_end": "#6b8db8",
+    "alert": "#b8694a",
+    "star": "#b7862f",
+    "done": "#3f8a64"
+  },
+  "dark": {
+    "background": "#111418",
+    "text": "#e8ebef",
+    "sidebar": "#15181d",
+    "sidebar_text": "#e8ebef",
+    "accent": "#6b8db8",
+    "gradient_end": "#6b8db8",
+    "alert": "#d18866",
+    "star": "#d9a55b",
+    "done": "#6fae8e"
+  }
+}

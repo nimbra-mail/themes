@@ -1,0 +1,28 @@
+{
+  "name": "Ayu",
+  "about": "Bright and simple, with a lamp of amber.",
+  "palette_by": "ayu-theme",
+  "source": "https://github.com/ayu-theme/ayu-colors",
+  "light": {
+    "background": "#fcfcfc",
+    "text": "#3f454b",
+    "sidebar": "#f3f4f5",
+    "sidebar_text": "#5c6166",
+    "accent": "#399ee6",
+    "gradient_end": "#a37acc",
+    "alert": "#e65050",
+    "star": "#f2ae49",
+    "done": "#86b300"
+  },
+  "dark": {
+    "background": "#0b0e14",
+    "text": "#d1cfc6",
+    "sidebar": "#0f131a",
+    "sidebar_text": "#bfbdb6",
+    "accent": "#e6b450",
+    "gradient_end": "#ff8f40",
+    "alert": "#d95757",
+    "star": "#ffb454",
+    "done": "#7fd962"
+  }
+}

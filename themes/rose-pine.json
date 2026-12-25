@@ -1,0 +1,27 @@
+{
+  "name": "Rosé Pine",
+  "about": "Plum and blush.",
+  "builtin": true,
+  "light": {
+    "background": "#fcf3f2",
+    "text": "#464261",
+    "sidebar": "#f5e6e8",
+    "sidebar_text": "#464261",
+    "accent": "#b4637a",
+    "gradient_end": "#c4a7e7",
+    "alert": "#d7827e",
+    "star": "#ea9d34",
+    "done": "#6d8f89"
+  },
+  "dark": {
+    "background": "#1e1621",
+    "text": "#e0def4",
+    "sidebar": "#271c2b",
+    "sidebar_text": "#e0def4",
+    "accent": "#eb6f92",
+    "gradient_end": "#c4a7e7",
+    "alert": "#ea9a97",
+    "star": "#f6c177",
+    "done": "#95b1ac"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "name": "Airmail",
+  "about": "Thin blue paper, a red and navy edge, and a stamp from far away.",
+  "light": {
+    "background": "#f3f8fc",
+    "text": "#14284b",
+    "sidebar": "#dfebf5",
+    "sidebar_text": "#1d3768",
+    "accent": "#1f4fa3",
+    "gradient_end": "#d2323c",
+    "alert": "#c8242f",
+    "star": "#c98a12",
+    "done": "#2b7a5b"
+  },
+  "dark": {
+    "background": "#0f1b33",
+    "text": "#e8f0fa",
+    "sidebar": "#0a1326",
+    "sidebar_text": "#cbdcf2",
+    "accent": "#7fb0f0",
+    "gradient_end": "#f0656c",
+    "alert": "#f0656c",
+    "star": "#f2c14e",
+    "done": "#6fcfa0"
+  }
+}

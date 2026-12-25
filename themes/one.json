@@ -1,0 +1,27 @@
+{
+  "name": "One",
+  "about": "Atom’s One Light and One Dark.",
+  "builtin": true,
+  "light": {
+    "background": "#fafafa",
+    "text": "#232324",
+    "sidebar": "#eaeaeb",
+    "sidebar_text": "#232324",
+    "accent": "#4078f2",
+    "gradient_end": "#528bff",
+    "alert": "#e45649",
+    "star": "#c18401",
+    "done": "#50a14f"
+  },
+  "dark": {
+    "background": "#282c34",
+    "text": "#d7dae0",
+    "sidebar": "#21252b",
+    "sidebar_text": "#d7dae0",
+    "accent": "#61afef",
+    "gradient_end": "#528bff",
+    "alert": "#e06c75",
+    "star": "#d19a66",
+    "done": "#98c379"
+  }
+}
