@@ -1,7 +1,7 @@
 // Checks every theme in themes/ and writes the site to dist/: no dependencies.
 import { execFileSync } from 'node:child_process';
 import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, renameSync, rmSync, writeFileSync } from 'node:fs';
-import { detail, home, lost, moved, submit } from './pages.mjs';
+import { SITE, detail, home, lost, moved, submit } from './pages.mjs';
 import { clean, reads, variables } from './src/theme.js';
 
 // The folder the site is served from: / on themes.nimbra.me.
@@ -93,6 +93,10 @@ for (const theme of themes) {
   put(`t/${theme.slug}`, moved(`${base}themes/${theme.slug}/`));
 }
 writeFileSync(`${out}/404.html`, lost(site));
+// For search engines: every page, once.
+const pages = ['', 'submit/', ...themes.map((t) => `themes/${t.slug}/`)];
+writeFileSync(`${out}/sitemap.xml`, `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages.map((page) => `<url><loc>${SITE}${page}</loc></url>`).join('\n')}\n</urlset>\n`);
+writeFileSync(`${out}/robots.txt`, `User-agent: *\nAllow: /\n\nSitemap: ${SITE}sitemap.xml\n`);
 rmSync('dist', { recursive: true, force: true });
 renameSync(out, 'dist');
 console.log(`${themes.length} themes`);

@@ -4,7 +4,9 @@ import { ROLES, full } from './src/theme.js';
 const safe = (text) => String(text).replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
 const data = (value) => JSON.stringify(value).replaceAll('<', '\\u003c');
 const NIMBRA = 'https://nimbra.me';
-const SITE = 'https://themes.nimbra.me/';
+export const SITE = 'https://themes.nimbra.me/';
+// The picture shown when a page is shared, unless it has its own (Figma: Landing, og-image-themes-gallery).
+const SHARE = { file: 'share.jpg', type: 'image/jpeg', width: 1200, height: 630, alt: 'The Nimbra logo over a wall of Nimbra windows, each in a different theme' };
 
 // The controls are Cherry's, as on nimbra.me (src/cherry.css): its class names, on plain HTML.
 const icon = (name) => `<i class="ic i-${name}" aria-hidden="true"></i>`;
@@ -30,7 +32,7 @@ const feet = ({ base, repo }) => [
   ['Community', [['GitHub', 'https://github.com/nimbra-mail'], ['Discord', `${NIMBRA}/discord`]]],
 ].map(([title, links]) => `<div><h2>${title}</h2><ul>${links.map(([words, href]) => `<li><a class="cherry-link" data-variant="muted" href="${href}">${words}</a></li>`).join('')}</ul></div>`).join('');
 
-const layout = (site, { title, about, css = 'nimbra.css', script, image, at }, main) => {
+const layout = (site, { title, about, path, css = 'nimbra.css', script, image = SHARE, at }, main) => {
   const { base, repo } = site;
   return `<!doctype html>
 <html lang="en" data-scheme="system">
@@ -43,8 +45,18 @@ const layout = (site, { title, about, css = 'nimbra.css', script, image, at }, m
 <meta property="og:title" content="${safe(title)}">
 <meta property="og:description" content="${safe(about)}">
 <meta property="og:type" content="website">
-${image ? `<meta property="og:image" content="${SITE}${image}">\n` : ''}<meta name="repo" content="${safe(repo)}">
+<meta property="og:site_name" content="Nimbra Themes">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="${SITE}${image.file}">
+<meta property="og:image:type" content="${image.type}">
+<meta property="og:image:width" content="${image.width}">
+<meta property="og:image:height" content="${image.height}">
+<meta property="og:image:alt" content="${safe(image.alt)}">
+<meta name="twitter:card" content="summary_large_image">
+${path == null ? '<meta name="robots" content="noindex">' : `<meta property="og:url" content="${SITE}${path}">\n<link rel="canonical" href="${SITE}${path}">`}
+<meta name="repo" content="${safe(repo)}">
 <link rel="icon" href="${base}icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="${base}apple-touch-icon.png">
 <link rel="preload" href="${base}fonts/InstrumentSerif-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${base}cherry.css">
 <link rel="stylesheet" href="${base}${css}">
@@ -98,8 +110,9 @@ ${heart(site, t)}
 </li>`;
 
 export const home = (site, themes) => layout(site, {
-  title: 'nimbra·themes, community themes for Nimbra',
-  about: 'Color themes for the Nimbra email app, photographed in the real app. Copy one and paste it in Nimbra.',
+  title: 'Nimbra Themes: community color themes for Nimbra',
+  about: 'Color themes for the Nimbra email app, made by its community and photographed in the real app. Try each one live, in light and dark, or share your own.',
+  path: '',
   script: 'home.js',
   at: 'home',
 }, `<section class="hero">
@@ -130,10 +143,11 @@ const palette = (theme, side) => {
 
 export const detail = (site, t) => layout(site, {
   title: `${t.name}, a Nimbra theme`,
-  about: t.about || `${t.name}, a color theme for the Nimbra email app.`,
+  about: `${t.about ? `${t.about.replace(/[.\s]*$/, '.')} ` : ''}${t.name} is a${has(t).length > 1 ? ' light and dark' : ` ${has(t)[0]}`} color theme for the Nimbra email app. Try it live in your browser.`,
+  path: `themes/${t.slug}/`,
   css: `themes/${t.slug}/theme.css`,
   script: 'detail.js',
-  image: t.shots.length && `shots/${t.slug}-${t.shots[0]}.webp`,
+  image: t.shots.length ? { file: `shots/${t.slug}-${t.shots[0]}.webp`, type: 'image/webp', width: 1480, height: 882, alt: `Nimbra wearing the ${t.name} theme` } : undefined,
 }, `<a class="back cherry-link" data-variant="muted" href="${site.base}">← All themes</a>
 <div class="head">
   <div>
@@ -157,8 +171,9 @@ ${has(t).map((side) => palette(t, side)).join('\n')}
 <script type="application/json" id="theme">${data({ name: t.name, light: t.light, dark: t.dark })}</script>`);
 
 export const submit = (site, themes) => layout(site, {
-  title: 'Submit a theme, nimbra·themes',
-  about: 'Paste a Nimbra theme, see it on the app, and propose it to the gallery.',
+  title: 'Submit a theme · Nimbra Themes',
+  about: 'Share your Nimbra colors with everyone: paste your theme, see it on the app’s own window, and propose it to the community gallery.',
+  path: 'submit/',
   script: 'submit.js',
   at: 'submit',
 }, `<section class="hero less">
@@ -188,5 +203,5 @@ export const submit = (site, themes) => layout(site, {
 </div>
 <script type="application/json" id="taken">${data(themes.map((t) => t.slug))}</script>`);
 
-export const lost = (site) => layout(site, { title: 'Not found, nimbra·themes', about: 'There is no page at this address.' }, `<section class="hero"><h1 class="serif">No theme <em>here.</em></h1><p>There is no page at this address. ${link(site.base, 'See all themes')}.</p></section>`);
+export const lost = (site) => layout(site, { title: 'Not found · Nimbra Themes', about: 'There is no page at this address.' }, `<section class="hero"><h1 class="serif">No theme <em>here.</em></h1><p>There is no page at this address. ${link(site.base, 'See all themes')}.</p></section>`);
 export const moved = (to) => `<!doctype html><meta charset="utf-8"><title>Moved</title><meta http-equiv="refresh" content="0; url=${to}"><link rel="canonical" href="${to}"><a href="${to}">This theme has moved</a>\n`;
