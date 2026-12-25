@@ -1,4 +1,6 @@
-import { ROLES, clean, full, hex, pageVariables, read, reads, variables, write } from './theme.js';
+import { likes, issueFor, submission } from './community.js';
+import { replica } from './replica.js';
+import { ROLES, appVariables, clean, full, hex, pageVariables, read, reads, variables, write } from './theme.js';
 
 const $ = (id) => document.getElementById(id);
 const el = (tag, className, text) => {
@@ -27,82 +29,8 @@ let kind = 'all';
 let worn = null; // { slug?, theme }: slug only for one of the gallery's, as it is there
 const cards = new Map();
 
-/* The window: one drawing of Nimbra, whole for the stage and cut down for a card. */
-
-const icon = (name) => {
-  const node = el('i', 'ic');
-  node.dataset.icon = name;
-  return node;
-};
-const PLACES = [['inbox', 'Inbox', '4'], ['star', 'Starred', ''], ['clock', 'Snoozed', '2'], ['draft', 'Drafts', '1'], ['done', 'Done', '']];
-const LABELS = ['Garden', 'Invoices', 'Trips', 'Choir'];
-const MAIL = [
-  ['Noor Haddad', '9:41', 'Seeds for the spring beds', 'The tomatoes came early, so I potted them already.', 'new'],
-  ['Post office', '8:20', 'Your parcel is at the counter', 'Bring this message and something with your name on it.', 'new star'],
-  ['Theo Lindqvist', '8:02', 'Re: Rehearsal moved to Thursday', 'Fine by me. I will bring the scores and the kettle.', ''],
-  ['Marta Oliveira', 'Wed', 'Photos from the ferry', 'Forty of them, sorry. The third one is the good one.', 'done'],
-  ['Harbour Books', 'Tue', 'The atlas you asked for', 'We found a copy from 1968 with every map still in it.', ''],
-  ['Ines Fabre', 'Mon', 'Invoice 204', 'Same as last month, with the train ticket added.', ''],
-];
-
-function drawWindow(whole) {
-  const win = el('div', whole ? 'app' : 'app small');
-  const bar = el('div', 'bar');
-  const side = el('div', 'side');
-  const lights = el('div', 'lights');
-  lights.append(el('b'), el('b'), el('b'));
-  side.append(lights);
-  if (whole) {
-    const search = el('div', 'seek');
-    search.append(icon('search'), el('span', '', 'Search'));
-    side.append(search);
-  }
-  for (const [name, words, count] of whole ? PLACES : PLACES.slice(0, 4)) {
-    const row = el('div', name === 'inbox' ? 'place on' : 'place');
-    row.append(icon(name), el('span', '', words), el('em', '', count));
-    side.append(row);
-  }
-  LABELS.slice(0, whole ? 4 : 2).forEach((words, i) => {
-    const row = el('div', `place label l${i + 1}`);
-    row.append(el('b', 'tag'), el('span', '', words));
-    side.append(row);
-  });
-  const list = el('div', 'list');
-  if (whole) list.append(el('p', 'day', 'Today'));
-  MAIL.slice(0, whole ? 6 : 4).forEach(([who, when, what, more, is], i) => {
-    const row = el('div', `mail ${is}${i === 0 ? ' on' : ''}`);
-    const head = el('div', 'who');
-    head.append(el('strong', '', who));
-    if (is.includes('star')) head.append(icon('star'));
-    if (is.includes('done')) head.append(icon('done'));
-    head.append(el('time', '', when));
-    row.append(head, el('div', 'what', what));
-    if (whole) row.append(el('div', 'more', more));
-    list.append(row);
-  });
-  win.append(bar, side, list);
-  if (whole) {
-    const page = el('div', 'page');
-    page.append(
-      el('h3', '', 'Seeds for the spring beds'),
-      el('div', 'from', 'Noor Haddad to you, 9:41'),
-      el('p', '', 'The tomatoes came early, so I potted them already. They are on the kitchen sill and look very pleased with themselves.'),
-      el('p', '', 'Could you bring the long planter on Saturday? The beans want the wall this year.'),
-    );
-    const link = el('p');
-    link.append(el('u', '', 'Planting calendar'));
-    const reply = el('div', 'reply');
-    reply.append(el('span', '', 'Of course. Saturday at ten?'), el('b', 'send', 'Send'));
-    const acts = el('div', 'chips');
-    acts.append(el('span', 'chip ok', 'Done'), el('span', 'chip late', 'Snooze'), el('span', 'chip bad', 'Delete'));
-    page.append(link, acts, reply);
-    win.append(page);
-  }
-  return win;
-}
-
 const paint = (node, theme, on) => {
-  for (const [name, value] of Object.entries(variables(theme, on))) node.style.setProperty(name, value);
+  for (const [name, value] of Object.entries({ ...variables(theme, on), ...appVariables(theme, on) })) node.style.setProperty(name, value);
   node.style.setProperty('color-scheme', on);
 };
 /// A theme made for one side only is shown on it.
@@ -119,6 +47,8 @@ function wear(next, { move = false } = {}) {
     for (const [name, value] of Object.entries(pageVariables(variables(theme, on)))) document.documentElement.style.setProperty(name, value);
     $('name').textContent = theme.name || 'Untitled theme';
     about(slug, theme);
+    drawHeart($('like'), slug);
+    $('submit-part').hidden = Boolean(slug);
     for (const [key, card] of cards) card.querySelector('.pick').setAttribute('aria-pressed', String(key === slug));
     for (const button of document.querySelectorAll('[data-side]')) {
       button.setAttribute('aria-pressed', String(button.dataset.side === on));
@@ -145,6 +75,7 @@ function about(slug, theme) {
     link.href = from.source;
     words.append(' Colors by ', link, ', fitted to Nimbra here.');
   }
+  if (from.by) words.append(` Made by ${from.by}.`);
   if (from.builtin) words.append(' Already in Nimbra, under Colors.');
   if (!theme.light || !theme.dark) words.append(` Made for ${theme.dark ? 'dark' : 'light'} only.`);
 }
@@ -279,6 +210,19 @@ $('json').addEventListener('input', () => {
 });
 $('json').addEventListener('blur', () => $('json-error').textContent || fill());
 
+$('submit').addEventListener('click', () => {
+  const missing = [
+    [$('own-name'), 'Give your theme a name first.', worn.theme.name],
+    [$('own-name'), 'The gallery has a theme with this name: give yours another.', !themes.some((t) => t.name.toLowerCase() === worn.theme.name.toLowerCase())],
+    [$('own-about'), 'Say what it looks like in one sentence first.', $('own-about').value.trim()],
+  ].find(([, , fine]) => !fine);
+  const hard = ['light', 'dark'].find((on) => worn.theme[on] && !reads(worn.theme, on));
+  $('submit-error').textContent = missing?.[1] ?? (hard ? `Its ${hard} text is hard to read: give it more contrast first.` : '');
+  if (missing) missing[0].focus();
+  if (missing || hard) return;
+  open(submission(worn.theme, $('own-about').value, $('own-by').value, themes), '_blank', 'noopener');
+});
+
 const make = () => {
   if (worn.slug) {
     own((theme) => (theme.name = `My ${theme.name}`));
@@ -301,12 +245,12 @@ for (const from of themes) {
   pick.setAttribute('aria-label', `Put on ${from.name}`);
   const view = el('div', 'view');
   view.setAttribute('aria-hidden', 'true');
-  view.append(drawWindow(false));
   pick.append(view);
   const foot = el('div', 'foot');
   const words = el('div');
   words.append(el('h3', '', from.name));
   if (from.palette_by) words.append(el('p', '', `Colors by ${from.palette_by}`));
+  else if (from.by) words.append(el('p', '', `By ${from.by}`));
   else if (from.builtin) words.append(el('p', '', 'In Nimbra already'));
   else words.append(el('p', '', 'Drawn for this site'));
   const copyIt = el('button', 'quiet', 'Copy');
@@ -317,12 +261,16 @@ for (const from of themes) {
     copyIt.textContent = 'Copied';
     setTimeout(() => (copyIt.textContent = 'Copy'), 1500);
   });
-  foot.append(words, copyIt);
+  const heart = el('a', 'heart');
+  foot.append(words, heart, copyIt);
   card.append(pick, foot);
   pick.addEventListener('click', () => {
     wear({ slug: from.slug, theme }, { move: true });
     history.pushState(null, '', address());
   });
+  card.view = view;
+  card.heart = heart;
+  card.from = from;
   card.theme = theme;
   card.kind = from.builtin ? 'builtin' : 'shared';
   card.words = `${from.name} ${from.palette_by ?? ''}`.toLowerCase();
@@ -330,8 +278,57 @@ for (const from of themes) {
   $('grid').append(card);
 }
 const paintCards = () => {
-  for (const card of cards.values()) paint(card, card.theme, sideOf(card.theme));
+  for (const card of cards.values()) {
+    const on = sideOf(card.theme);
+    paint(card, card.theme, on);
+    // A photo of the real app; for a theme that has none yet, the window drawn here.
+    if (card.from.shots.includes(on)) {
+      const photo = el('img');
+      Object.assign(photo, { loading: 'lazy', alt: '', width: 1480, height: 882, src: `${BASE}shots/${card.from.slug}-${on}.webp` });
+      card.view.replaceChildren(photo);
+    } else if (!card.view.querySelector('.nim')) replica(card.view, { live: false });
+  }
 };
+
+/* Likes: hearts on GitHub (community.js) */
+
+let liked = null; // by slug, once GitHub has answered
+function drawHeart(heart, slug) {
+  const from = themes.find((t) => t.slug === slug);
+  heart.hidden = !from;
+  if (!from) return;
+  const count = liked?.get(slug)?.count;
+  heart.href = issueFor(from, liked);
+  heart.target = '_blank';
+  heart.rel = 'noopener';
+  heart.replaceChildren(el('i', 'ic like'), el('span', '', count == null ? 'Like' : String(count)));
+  heart.setAttribute('aria-label', `Like ${from.name} on GitHub${count == null ? '' : `, ${count} so far`}`);
+}
+const drawHearts = () => {
+  for (const [slug, card] of cards) drawHeart(card.heart, slug);
+  drawHeart($('like'), worn?.slug);
+};
+async function countLikes(fresh) {
+  const counted = await likes(fresh);
+  if (!counted) return;
+  liked = counted;
+  $('by-likes').hidden = false;
+  drawHearts();
+}
+let away = false;
+document.addEventListener('click', (event) => (away ||= Boolean(event.target.closest?.('a.heart'))));
+addEventListener('focus', () => {
+  // Back from GitHub: the heart just given is counted.
+  if (away) countLikes(true);
+  away = false;
+});
+$('by-likes').addEventListener('click', () => {
+  const on = $('by-likes').getAttribute('aria-pressed') !== 'true';
+  $('by-likes').setAttribute('aria-pressed', String(on));
+  const order = [...cards.values()];
+  if (on) order.sort((a, b) => (liked.get(b.from.slug)?.count ?? 0) - (liked.get(a.from.slug)?.count ?? 0));
+  $('grid').append(...order);
+});
 
 function sift() {
   const words = $('search').value.trim().toLowerCase();
@@ -359,8 +356,10 @@ for (const button of document.querySelectorAll('[data-side]')) {
   });
 }
 
-$('window').append(drawWindow(true));
+replica($('window'));
 paintCards();
 wear(fromAddress());
+drawHearts();
+countLikes();
 addEventListener('popstate', () => wear(fromAddress()));
 document.documentElement.classList.add('ready');

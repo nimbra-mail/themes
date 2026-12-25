@@ -171,3 +171,89 @@ export const reads = (theme, side) => {
   const c = full(theme, side);
   return Math.min(contrast(c.text, c.background), contrast(c.sidebar_text, c.sidebar)) >= 4.5;
 };
+
+/* The replica's colors: Nimbra's own arithmetic (custom_palette and of_palette in
+   src/theme.rs), so a theme looks here as it does in the app. */
+
+const toHsl = (color) => {
+  const [r, g, b] = rgb(color).map((v) => v / 255);
+  const [max, min] = [Math.max(r, g, b), Math.min(r, g, b)];
+  const [l, d] = [(max + min) / 2, max - min];
+  if (!d) return [0, 0, l];
+  const h = max === r ? ((g - b) / d + 6) % 6 : max === g ? (b - r) / d + 2 : (r - g) / d + 4;
+  return [h / 6, d / (1 - Math.abs(2 * l - 1)), l];
+};
+const fromHsl = ([h, s, l]) => {
+  const a = s * Math.min(l, 1 - l);
+  return toHex([0, 8, 4].map((n) => {
+    const k = (n + h * 12) % 12;
+    return 255 * (l - a * Math.max(-1, Math.min(k - 3, 9 - k, 1)));
+  }));
+};
+/// `ink` moved along its own hue, just enough to read on all of `grounds`.
+const lift = (ink, grounds, dark, ratio = 4.55) => {
+  const readsAll = (color) => grounds.every((ground) => contrast(color, ground) >= ratio);
+  if (readsAll(ink)) return ink;
+  const [h, s, from] = toHsl(ink);
+  const end = dark ? 1 : 0;
+  let [faint, enough] = [from, end];
+  if (!readsAll(fromHsl([h, s, end]))) return fromHsl([h, s, end]);
+  for (let i = 0; i < 16; i += 1) {
+    const mid = (faint + enough) / 2;
+    if (readsAll(fromHsl([h, s, mid]))) enough = mid;
+    else faint = mid;
+  }
+  return fromHsl([h, s, enough]);
+};
+
+export function appVariables(theme, side) {
+  const dark = side === 'dark';
+  const c = full(theme, side);
+  const plain = theme[side]?.sidebar_icons_plain === true;
+  const ink = dark ? '#ffffff' : '#000000';
+  const [hover, selected] = dark ? [0.045, 0.13] : [0.035, 0.09];
+  const raised = dark ? mix(c.background, c.text, 0.04) : mix(c.background, '#ffffff', 0.6);
+  const row = mix(c.background, c.accent, selected);
+  const sideRow = mix(c.sidebar, c.accent, selected);
+  const over = (ground) => mix(ground, ink, hover);
+  const grounds = [c.background, raised, c.sidebar].flatMap((g) => [g, over(g)]).concat(row, over(row));
+  const levels = (text, under, on) => [text, mix(under, text, 0.8), lift(mix(under, text, 0.58), on, dark), lift(mix(under, text, 0.37), on, dark)];
+  const [, text2, text3, faint] = levels(c.text, c.background, grounds);
+  const [, side2, side3, sideFaint] = levels(c.sidebar_text, c.sidebar, [c.sidebar, sideRow, over(sideRow)]);
+  const alpha = (color, a) => `${color}${Math.round(a * 255).toString(16).padStart(2, '0')}`;
+  const sideInk = toHsl(c.sidebar_text)[2] > 0.5 ? '#ffffff' : '#000000';
+  return {
+    '--n-surface': c.background,
+    '--n-raised': raised,
+    '--n-hover': alpha(ink, hover),
+    '--n-selected': alpha(c.accent, selected),
+    '--n-border': alpha(ink, 0.07),
+    '--n-border-strong': alpha(ink, dark ? 0.13 : 0.12),
+    '--n-kbd': alpha(ink, dark ? 0.06 : 0.04),
+    '--n-kbd-edge': alpha(ink, dark ? 0.1 : 0.09),
+    '--n-text': c.text,
+    '--n-text2': text2,
+    '--n-text3': text3,
+    '--n-faint': faint,
+    '--n-accent': c.accent,
+    '--n-end': c.gradient_end,
+    '--n-error': lift(c.alert, [c.background, raised, over(raised)], dark),
+    '--n-alert': c.alert,
+    '--n-star': c.star,
+    '--n-done': c.done,
+    '--n-sky': mix(c.accent, c.done, 0.5),
+    '--n-side': c.sidebar,
+    '--n-side-text': c.sidebar_text,
+    '--n-side-text2': side2,
+    '--n-side-text3': side3,
+    '--n-side-faint': sideFaint,
+    '--n-side-hover': alpha(sideInk, sideInk === '#ffffff' ? 0.045 : 0.035),
+    '--n-side-border': alpha(sideInk, 0.07),
+    ...Object.fromEntries([c.accent, c.alert, c.star, mix(c.accent, c.done, 0.5)].map((color, i) => [`--n-tag${i + 1}`, plain ? side2 : color])),
+    '--n-shadow': dark ? '#00000073' : '#00000024',
+    // An email is a white page in a light theme, and takes the window's color in a dark one.
+    '--n-mail': dark ? c.background : '#ffffff',
+    '--n-mail-text': dark ? '#ffffff' : '#000000',
+    '--n-note': dark ? '#3a2f1f' : '#fff6e5',
+  };
+}

@@ -31,6 +31,26 @@ jobs:
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
+    outputs:
+      site: ${{ steps.deployment.outputs.page_url }}
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+  # Each theme's issue, where it is liked.
+  likes:
+    if: github.event_name == 'push'
+    needs: deploy
+    runs-on: ubuntu-latest
+    concurrency: likes
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/issues.mjs
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          SITE: ${{ needs.deploy.outputs.site }}
