@@ -1,4 +1,5 @@
 dist
+dist.new
 .vercel
 node_modules
 .DS_Store

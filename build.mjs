@@ -1,13 +1,13 @@
 // Checks every theme in themes/ and writes the site to dist/: no dependencies.
 import { execFileSync } from 'node:child_process';
-import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import { detail, home, lost, moved, submit } from './pages.mjs';
 import { clean, reads, variables } from './src/theme.js';
 
-// The folder the site is served from: / on its own domain, /nimbra-themes/ on GitHub Pages.
+// The folder the site is served from: / on themes.nimbra.me.
 const base = process.env.BASE_PATH || '/';
 // Where likes and new themes go.
-const repo = process.env.GITHUB_REPOSITORY || 'corentinclichy/nimbra-themes';
+const repo = process.env.GITHUB_REPOSITORY || 'nimbra-mail/themes';
 
 // The day each theme was added: its file's first commit, or today before that.
 const added = {};
@@ -56,8 +56,8 @@ const rank = (t) => (t.builtin ? 2 : t.palette_by ? 1 : 0);
 themes.sort((a, b) => rank(a) - rank(b) || a.name.localeCompare(b.name));
 
 /// The stylesheet that puts a theme on a page, following the header's scheme button.
-const wearing = (theme) => {
-  const rules = (side) => `color-scheme:${side};${Object.entries(variables(theme, side)).map(([k, v]) => `${k}:${v}`).join(';')}`;
+const wearing = (theme, colors = (side) => variables(theme, side)) => {
+  const rules = (side) => `color-scheme:${side};--cherry-light:${side === 'light' ? 'initial' : ' '};--cherry-dark:${side === 'dark' ? 'initial' : ' '};${Object.entries(colors(side)).map(([k, v]) => `${k}:${v}`).join(';')}`;
   const only = !theme.light ? 'dark' : !theme.dark ? 'light' : null;
   const swap = (shown, hidden) => [`.on-${shown}{display:block}`, `.on-${hidden}{display:none}`];
   const under = (root, list) => list.map((rule) => `${root} ${rule}`).join('');
@@ -67,16 +67,24 @@ const wearing = (theme) => {
 ${all(':root[data-scheme=dark]', 'dark', 'light')}\n`;
 };
 
-rmSync('dist', { recursive: true, force: true });
-cpSync('src', 'dist', { recursive: true });
+// Written beside dist/ and put in its place whole, so a page is never served half built.
+const out = 'dist.new';
+rmSync(out, { recursive: true, force: true });
+cpSync('src', out, { recursive: true });
 const put = (folder, html, theme) => {
-  mkdirSync(`dist/${folder}`, { recursive: true });
-  writeFileSync(`dist/${folder}/index.html`, html);
-  if (theme) writeFileSync(`dist/${folder}/theme.css`, wearing(theme));
+  mkdirSync(`${out}/${folder}`, { recursive: true });
+  writeFileSync(`${out}/${folder}/index.html`, html);
+  if (theme) writeFileSync(`${out}/${folder}/theme.css`, wearing(theme));
 };
 const site = { base, repo };
-const own = themes.find((t) => t.slug === 'nimbra');
-writeFileSync('dist/nimbra.css', wearing(own));
+// The gallery and the submit page wear nimbra.me's own colors (its app/globals.css).
+const NAMES = ['surface', 'raised', 'line', 'edge', 'text', 'dim', 'accent', 'on-accent', 'focus', 'alert', 'good', 'glow'];
+const OWN = {
+  light: ['#e7e3dd', '#ffffff', '#00000012', '#0000001f', '#17161c', '#55535e', '#6e5cf6', '#ffffff', '#6e5cf6', '#b81d5e', '#146e4e', '#e4528f'],
+  dark: ['#050508', '#17171f', '#ffffff12', '#ffffff21', '#f5f3ef', '#b4b2bc', '#8b7cff', '#ffffff', '#8b7cff', '#ff7ab6', '#5ee6b0', '#ff7ab6'],
+};
+const own = (side) => Object.fromEntries(NAMES.map((name, i) => [`--${name}`, OWN[side][i]]));
+writeFileSync(`${out}/nimbra.css`, wearing({ light: true, dark: true }, own));
 put('.', home(site, themes));
 put('submit', submit(site, themes));
 for (const theme of themes) {
@@ -84,5 +92,7 @@ for (const theme of themes) {
   // Its first address.
   put(`t/${theme.slug}`, moved(`${base}themes/${theme.slug}/`));
 }
-writeFileSync('dist/404.html', lost(site));
+writeFileSync(`${out}/404.html`, lost(site));
+rmSync('dist', { recursive: true, force: true });
+renameSync(out, 'dist');
 console.log(`${themes.length} themes`);
