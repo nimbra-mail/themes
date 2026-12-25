@@ -27,7 +27,7 @@ for (const file of readdirSync('themes').filter((name) => name.endsWith('.json')
     body: JSON.stringify({
       title: name,
       labels: ['theme'],
-      body: `${about}\n\n**Like this theme:** add a ❤️ to this message, with the smiley just below. The gallery counts them.\n\n[See it in the gallery](${site}t/${slug})\n\n<!-- theme:${slug} -->`,
+      body: `${about ? `${about}\n\n` : ''}**Like this theme:** add a ❤️ to this message, with the smiley just below. The gallery counts them.\n\n[See it in the gallery](${site}themes/${slug}/)\n\n<!-- theme:${slug} -->`,
     }),
   });
   console.log(`opened ${slug}`);

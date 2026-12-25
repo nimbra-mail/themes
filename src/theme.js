@@ -1,5 +1,5 @@
 // What a theme is, and how Nimbra works the rest of its colors out from it. Shared by the
-// page and the build. It follows Nimbra's own rules (src/theme_json.rs and src/theme.rs).
+// pages and the build. It follows Nimbra's own rules (src/theme_json.rs and src/theme.rs).
 
 export const ROLES = [
   ['background', 'Background'],
@@ -113,58 +113,29 @@ const readable = (ink, grounds, toward, ratio = 4.55) => {
   return toward;
 };
 
-/// CSS variables for one side of a theme.
+/// CSS variables for one side of a theme: the site's own colors, when a page wears it.
 export function variables(theme, side) {
   const dark = side === 'dark';
   const c = full(theme, side);
-  const ink = dark ? '#ffffff' : '#000000';
-  const [hover, selected] = dark ? [0.045, 0.13] : [0.035, 0.09];
-  const surface = c.background;
-  const raised = dark ? mix(surface, c.text, 0.04) : mix(surface, '#ffffff', 0.6);
-  const picked = mix(surface, c.accent, selected);
-  const sidePicked = mix(c.sidebar, c.accent, selected);
-  const grounds = [surface, raised, picked, c.sidebar];
   const pole = dark ? '#ffffff' : '#000000';
-  const plain = theme[side]?.sidebar_icons_plain === true;
+  const surface = c.background;
+  const raised = mix(surface, c.text, dark ? 0.09 : 0.035);
+  const grounds = [surface, raised];
   return {
     '--surface': surface,
     '--raised': raised,
-    '--hover': mix(surface, ink, hover),
-    '--picked': picked,
-    '--line': mix(surface, ink, dark ? 0.09 : 0.09),
-    '--line-strong': mix(surface, ink, dark ? 0.2 : 0.2),
+    '--line': mix(surface, c.text, 0.13),
     // What a control's edge needs to be seen: 3:1.
-    '--edge': readable(mix(surface, c.text, 0.3), [surface, raised], pole, 3.05),
+    '--edge': readable(mix(surface, c.text, 0.3), grounds, pole, 3.05),
     '--text': c.text,
-    '--text-2': readable(mix(surface, c.text, 0.8), grounds, pole),
-    '--text-3': readable(mix(surface, c.text, 0.58), grounds, pole),
-    '--side': c.sidebar,
-    '--side-text': c.sidebar_text,
-    '--side-dim': readable(mix(c.sidebar, c.sidebar_text, 0.62), [c.sidebar, sidePicked], pole),
-    '--side-picked': sidePicked,
-    '--side-line': mix(c.sidebar, ink, 0.08),
+    '--dim': readable(mix(surface, c.text, 0.6), grounds, pole),
     '--accent': c.accent,
-    '--accent-text': readable(c.accent, [surface, raised, picked, c.sidebar], pole),
-    '--from': readable(c.accent, ['#ffffff'], '#000000'),
-    '--to': readable(c.gradient_end, ['#ffffff'], '#000000'),
-    '--alert': c.alert,
-    '--alert-text': readable(c.alert, [surface, raised], pole),
-    '--star': c.star,
-    '--done': c.done,
-    '--i1': plain ? c.sidebar_text : c.accent,
-    '--i2': plain ? c.sidebar_text : c.alert,
-    '--i3': plain ? c.sidebar_text : c.star,
-    '--i4': plain ? c.sidebar_text : c.done,
+    '--on-accent': contrast(c.accent, '#ffffff') >= 4.5 || contrast(c.accent, '#ffffff') > contrast(c.accent, '#000000') ? '#ffffff' : '#000000',
+    '--focus': readable(c.accent, grounds, pole, 3.05),
+    '--alert': readable(c.alert, grounds, pole),
+    '--good': readable(c.done, grounds, pole),
   };
 }
-
-/// The page's own colors, for the words of a card that is painted in another theme.
-export const pageVariables = (v) => ({
-  '--page-side': v['--side'],
-  '--page-text': v['--side-text'],
-  '--page-dim': v['--side-dim'],
-  '--page-edge': v['--edge'],
-});
 
 /// Whether the words picked read well on what they sit on, as Nimbra's own editor warns.
 export const reads = (theme, side) => {
@@ -236,7 +207,8 @@ export function appVariables(theme, side) {
     '--n-text3': text3,
     '--n-faint': faint,
     '--n-accent': c.accent,
-    '--n-end': c.gradient_end,
+    '--n-from': readable(c.accent, ['#ffffff'], '#000000'),
+    '--n-to': readable(c.gradient_end, ['#ffffff'], '#000000'),
     '--n-error': lift(c.alert, [c.background, raised, over(raised)], dark),
     '--n-alert': c.alert,
     '--n-star': c.star,

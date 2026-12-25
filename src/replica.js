@@ -2,6 +2,8 @@
 // (scripts/shots.mjs), at its own sizes: 1480 × 882, then zoomed to the room there is.
 // Every color is one of appVariables' (theme.js).
 
+import { appVariables } from './theme.js';
+
 const WIDE = 1480;
 const el = (tag, className, ...inside) => {
   const node = document.createElement(tag);
@@ -312,5 +314,10 @@ export function replica(host, { live = true } = {}) {
   };
   new ResizeObserver(fit).observe(host);
   fit();
-  return { compose };
+  /// Puts one side of a theme on the window.
+  const wear = (theme, on) => {
+    for (const [name, value] of Object.entries(appVariables(theme, on))) root.style.setProperty(name, value);
+    root.style.colorScheme = on;
+  };
+  return { wear };
 }

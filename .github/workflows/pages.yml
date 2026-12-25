@@ -10,6 +10,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          # The day each theme was added is its file's first commit.
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: 22

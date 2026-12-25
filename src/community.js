@@ -38,16 +38,33 @@ export async function likes(fresh = false) {
   return all;
 }
 
-/// Where a theme is liked: its issue, or the search that finds it.
-export const issueFor = ({ slug, name }, liked) =>
-  liked?.get(slug)?.url ?? `https://github.com/${repo}/issues?q=${encodeURIComponent(`label:theme in:title "${name}"`)}`;
+/// Fills every heart on the page (`a.heart[data-slug]`) and tells `then` the counts. Asked
+/// again when one comes back from giving a heart on GitHub.
+export async function hearts(then = () => {}) {
+  const count = async (fresh) => {
+    const all = await likes(fresh);
+    if (!all) return;
+    for (const heart of document.querySelectorAll('a.heart')) {
+      const liked = all.get(heart.dataset.slug);
+      if (!liked) continue;
+      heart.href = liked.url;
+      heart.lastElementChild.textContent = String(liked.count);
+      heart.setAttribute('aria-label', `Like ${heart.dataset.name} on GitHub, ${liked.count} so far`);
+    }
+    then(new Map([...all].map(([slug, liked]) => [slug, liked.count])));
+  };
+  let away = false;
+  document.addEventListener('click', (event) => (away ||= Boolean(event.target.closest?.('a.heart'))));
+  addEventListener('focus', () => {
+    if (away) count(true);
+    away = false;
+  });
+  await count(false);
+}
+
+export const slugOf = (name) =>
+  name.normalize('NFKD').replace(/\p{M}/gu, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
 /// GitHub's page for a new file, the theme already in it.
-export function submission(theme, about, by, themes) {
-  const plain = theme.name.normalize('NFKD').replace(/\p{M}/gu, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'theme';
-  let slug = plain;
-  for (let n = 2; themes.some((t) => t.slug === slug); n += 1) slug = `${plain}-${n}`;
-  const { name, light, dark } = theme;
-  const file = { name, about: about.trim(), ...(by.trim() && { by: by.trim() }), light, dark };
-  return `https://github.com/${repo}/new/main?${new URLSearchParams({ filename: `themes/${slug}.json`, value: `${JSON.stringify(file, null, 2)}\n` })}`;
-}
+export const submission = (slug, file) =>
+  `https://github.com/${repo}/new/main?${new URLSearchParams({ filename: `themes/${slug}.json`, value: `${file}\n` })}`;
