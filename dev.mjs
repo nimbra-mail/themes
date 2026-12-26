@@ -8,7 +8,7 @@ import { extname, join, resolve, sep } from 'node:path';
 
 const port = Number(process.env.PORT) || 4321;
 const root = resolve('dist');
-const TYPES = { '.css': 'text/css', '.html': 'text/html', '.jpg': 'image/jpeg', '.js': 'text/javascript', '.json': 'application/json', '.png': 'image/png', '.svg': 'image/svg+xml', '.txt': 'text/plain', '.webp': 'image/webp', '.woff2': 'font/woff2', '.xml': 'application/xml' };
+const TYPES = { '.css': 'text/css', '.html': 'text/html', '.ico': 'image/x-icon', '.jpg': 'image/jpeg', '.js': 'text/javascript', '.json': 'application/json', '.png': 'image/png', '.svg': 'image/svg+xml', '.txt': 'text/plain', '.webp': 'image/webp', '.woff2': 'font/woff2', '.xml': 'application/xml' };
 
 // The live site's headers, so what its content security policy refuses is refused here too.
 const rules = JSON.parse(readFileSync('vercel.json', 'utf8')).headers.map(({ source, headers }) => [new RegExp(`^${source}$`), headers]);

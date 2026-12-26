@@ -55,7 +55,9 @@ const layout = (site, { title, about, path, css = 'nimbra.css', script, image = 
 <meta name="twitter:card" content="summary_large_image">
 ${path == null ? '<meta name="robots" content="noindex">' : `<meta property="og:url" content="${SITE}${path}">\n<link rel="canonical" href="${SITE}${path}">`}
 <meta name="repo" content="${safe(repo)}">
-<link rel="icon" href="${base}icon.svg" type="image/svg+xml">
+<link rel="icon" href="${base}favicon.ico" sizes="32x32">
+<link rel="icon" href="${base}favicon-16.png" type="image/png" sizes="16x16">
+<link rel="icon" href="${base}favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="${base}apple-touch-icon.png">
 <link rel="preload" href="${base}fonts/InstrumentSerif-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${base}cherry.css">
