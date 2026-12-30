@@ -59,7 +59,7 @@ ${path == null ? '<meta name="robots" content="noindex">' : `<meta property="og:
 <link rel="icon" href="${base}favicon-16.png" type="image/png" sizes="16x16">
 <link rel="icon" href="${base}favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="${base}apple-touch-icon.png">
-<link rel="preload" href="${base}fonts/InstrumentSerif-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="${base}fonts/Geist-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${base}cherry.css">
 <link rel="stylesheet" href="${base}${css}">
 <link rel="stylesheet" href="${base}style.css">
@@ -69,7 +69,7 @@ ${script ? `<script type="module" src="${base}${script}"></script>\n` : ''}</hea
 <body${css === 'nimbra.css' ? ' class="site"' : ''}>
 <a class="skip" href="#main">Skip to the content</a>
 <header class="top">
-  <a class="brand" href="${base}" aria-label="Nimbra themes, all themes"><img class="on-dark" src="${base}icons/app-dark.png" width="32" height="32" alt=""><img class="on-light" src="${base}icons/app-light.png" width="32" height="32" alt=""><span class="serif">Nimbra <em>themes</em></span></a>
+  <a class="brand" href="${base}" aria-label="Nimbra themes, all themes"><img class="on-dark" src="${base}icons/app-dark.png" width="32" height="32" alt=""><img class="on-light" src="${base}icons/app-light.png" width="32" height="32" alt="">${icon('wordmark')}<span>Themes</span></a>
   ${nav(site, at)}
   ${schemes}
 </header>
@@ -119,7 +119,7 @@ export const home = (site, themes) => layout(site, {
   at: 'home',
 }, `<section class="hero">
   <p class="label">${icon('palette')}Community themes</p>
-  <h1 class="serif">Every color of <em>your inbox.</em></h1>
+  <h1 class="display">Every color of <em>your inbox.</em></h1>
   <p>Community themes for Nimbra, photographed in the real app. Copy a theme’s JSON and paste it into <span class="strong">Settings → Appearance → Theme as JSON</span>.</p>
 </section>
 <section aria-label="Themes">
@@ -153,7 +153,7 @@ export const detail = (site, t) => layout(site, {
 }, `<a class="back cherry-link" data-variant="muted" href="${site.base}">← All themes</a>
 <div class="head">
   <div>
-    <h1 class="serif">${safe(t.name)}</h1>
+    <h1 class="display">${safe(t.name)}</h1>
     <p>${t.by ? `by ${link(`https://github.com/${safe(t.by)}`, safe(t.by))}` : t.palette_by ? `colors by ${link(safe(t.source), safe(t.palette_by))}, fitted to Nimbra here` : credit(t)}</p>
     ${t.about ? `<p>${safe(t.about)}</p>` : ''}
     ${t.builtin ? '<span class="chip cherry-badge" data-variant="outline">Already in Nimbra</span>' : ''}
@@ -179,7 +179,7 @@ export const submit = (site, themes) => layout(site, {
   script: 'submit.js',
   at: 'submit',
 }, `<section class="hero less">
-  <h1 class="serif">Submit <em>your theme.</em></h1>
+  <h1 class="display">Submit <em>your theme.</em></h1>
   <p>Paste the JSON straight from Nimbra. It is checked with the app’s own rules and shown on its window before anything leaves this page.</p>
 </section>
 <section class="step">
@@ -205,5 +205,5 @@ export const submit = (site, themes) => layout(site, {
 </div>
 <script type="application/json" id="taken">${data(themes.map((t) => t.slug))}</script>`);
 
-export const lost = (site) => layout(site, { title: 'Not found · Nimbra Themes', about: 'There is no page at this address.' }, `<section class="hero"><h1 class="serif">No theme <em>here.</em></h1><p>There is no page at this address. ${link(site.base, 'See all themes')}.</p></section>`);
+export const lost = (site) => layout(site, { title: 'Not found · Nimbra Themes', about: 'There is no page at this address.' }, `<section class="hero"><h1 class="display">No theme <em>here.</em></h1><p>There is no page at this address. ${link(site.base, 'See all themes')}.</p></section>`);
 export const moved = (to) => `<!doctype html><meta charset="utf-8"><title>Moved</title><meta http-equiv="refresh" content="0; url=${to}"><link rel="canonical" href="${to}"><a href="${to}">This theme has moved</a>\n`;
