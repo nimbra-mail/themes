@@ -3,9 +3,6 @@
 @font-face { font-family: Geist; src: url(fonts/Geist-SemiBold.woff2) format('woff2'); font-weight: 600; font-display: swap; }
 @font-face { font-family: 'Geist Mono'; src: url(fonts/GeistMono-Regular.woff2) format('woff2'); font-display: swap; }
 
-@font-face { font-family: 'Instrument Serif'; src: url(fonts/InstrumentSerif-Regular.woff2) format('woff2'); font-display: swap; }
-@font-face { font-family: 'Instrument Serif'; src: url(fonts/InstrumentSerif-Italic.woff2) format('woff2'); font-style: italic; font-display: swap; }
-
 /* Every color comes from the theme the page wears (its theme.css, written by build.mjs):
    nimbra.me's own on the gallery and the submit page, the theme's on its page. The controls
    are Cherry's (cherry.css), given those colors here. */
@@ -37,7 +34,8 @@ a:not([class*=cherry-]) { color: inherit; }
 .ic { flex: none; display: block; width: 14px; height: 14px; background: currentColor; mask: var(--m) center / contain no-repeat; }
 .i-heart { --m: url(icons/heart.svg); } .i-search { --m: url(icons/search.svg); } .i-palette { --m: url(icons/palette.svg); } .i-github { --m: url(icons/github.svg); width: 16px; height: 16px; }
 .i-monitor { --m: url(icons/monitor.svg); } .i-sun { --m: url(icons/sun.svg); } .i-moon { --m: url(icons/moon.svg); }
-.serif { font-family: 'Instrument Serif', 'Iowan Old Style', 'Times New Roman', serif; font-weight: 400; } .serif em { font-style: italic; }
+/* Headings, as on nimbra.me: semibold, at the x-height their sizes were drawn for, the second half quieter. */
+.display { font-size-adjust: .44; font-weight: 600; } .display em { color: var(--dim); font-style: normal; }
 
 /* nimbra.me's buttons, and its choice between a few. */
 .nimbra-button { --_height: 32px; --_px: 14px; --_radius: 9px; font-size: 13px; font-weight: 600; letter-spacing: -.006em; line-height: 18px; }
@@ -52,7 +50,9 @@ a:not([class*=cherry-]) { color: inherit; }
 .cherry-theme-toggle .ic { width: 14px; height: 14px; }
 
 .top { position: relative; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 24px; max-width: 1440px; height: 88px; margin: 0 auto; padding: 0 clamp(20px, 8.33vw, 120px); }
-.brand { display: inline-flex; align-items: center; gap: 10px; border-radius: 8px; font-size: 26px; line-height: 1; text-decoration: none; }
+.brand { display: inline-flex; align-items: center; gap: 8px; border-radius: 8px; font-size: 18px; line-height: 1; text-decoration: none; }
+/* The logo's own letters, outlined. */
+.brand .i-wordmark { --m: url(icons/wordmark.svg); width: 84px; height: 14px; } .brand span { color: var(--dim); }
 .cherry-nav-pill { --cherry-nav-pill-offset: 20px; }
 
 /* The light behind nimbra.me's pages, still. */
