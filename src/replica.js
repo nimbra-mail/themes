@@ -33,6 +33,11 @@ const LINES = {
   Scheduled: 'Messages you Send later wait here until they go.',
   Reminders: 'Press H and pick “Remind me if no reply” to be told when nobody answers.',
 };
+// The day's thought under Inbox Zero's horizon: a week of the app's year of them.
+const THOUGHTS = [
+  'The best ideas rarely arrive by email.', 'Go look at the sky. It’s been working on something.', 'Call someone you’d normally email.', 'Take the long way to get coffee.',
+  'Follow the thought you didn’t have time for.', 'Start it badly. You can fix it later.', 'Read ten pages of something nobody sent you.',
+];
 
 const mails = () => [
   {
@@ -68,6 +73,7 @@ export function replica(host, { live = true } = {}) {
   let tab = 'All';
   let query = '';
   let open = all[0];
+  let before = null; // What was open in All, to open again back there.
   const unfolded = new Set();
   const root = el('div', 'nim');
   const side = el('div', 'n-side');
@@ -84,7 +90,8 @@ export function replica(host, { live = true } = {}) {
     return mail.in === view;
   };
   const inView = () => all.filter(holds);
-  const listed = () => inView().filter((mail) => query || tab === 'All' || (tab === 'Unread' ? mail.unread : mail.reply));
+  // Under Unread, the open one stays listed once read, until another is opened.
+  const listed = () => inView().filter((mail) => query || tab === 'All' || (tab === 'Unread' ? mail.unread || mail === open : mail.reply));
 
   function go(to) {
     view = to;
@@ -93,6 +100,18 @@ export function replica(host, { live = true } = {}) {
     if (!inView().length) counts[view] = 0;
     open = listed()[0] ?? null;
     root.classList.remove('reading');
+    draw();
+  }
+  /// All, Unread or Needs reply. One with nothing in it leaves nothing open.
+  function filter(to) {
+    if (to === tab) return;
+    if (tab === 'All') before = open;
+    tab = to;
+    if (tab === 'All') open ??= inView().includes(before) ? before : listed()[0] ?? null;
+    else {
+      if (tab === 'Unread' && !open?.unread) open = null;
+      if (!listed().includes(open)) open = listed()[0] ?? null;
+    }
     draw();
   }
   function pick(mail) {
@@ -165,18 +184,61 @@ export function replica(host, { live = true } = {}) {
         el('div', 'n-title', el('span', '', short(mail.title, 34)), mail.clip && el('span', 'n-count', icon('clip'))),
         el('div', 'n-more', short(mail.more, 42))));
   }
+  /* With nothing to show, as the app's list.rs has it */
+  const pictureOf = () => (query ? 'search' : [...CATEGORIES, ...MAILBOX].find(([name]) => name === view)?.[1] ?? 'tag');
+  const stage = (title, line, ...more) => el('div', 'n-empty', el('span', 'n-tile', icon(pictureOf())), el('strong', '', title), el('span', '', line), ...more);
+  /// The whole mailbox is empty: Inbox Zero in an inbox category, else what it is for.
   function empty() {
-    const picture = query ? 'search' : [...CATEGORIES, ...MAILBOX].find(([name]) => name === view)?.[1] ?? 'tag';
-    return el('div', 'n-empty', el('span', 'n-tile', icon(picture)), el('strong', '', query ? 'No results' : `Nothing in ${view}`),
-      el('span', '', query ? `Nothing matches “${short(search.value.trim(), 60)}”.` : LINES[view] ?? 'Conversations will show up here.'));
+    if (!query && CATEGORIES.some(([name]) => name === view)) return zero();
+    return stage(query ? 'No results' : `Nothing in ${view}`,
+      query ? `Nothing matches “${short(search.value.trim(), 60)}”.` : LINES[view] ?? 'Conversations will show up here.',
+      press('n-icon n-corner', 'Write a message', () => compose(), icon('draft')));
+  }
+  /// The mailbox has mail, but none under this filter.
+  const nothing = () => (tab === 'Unread'
+    ? el('div', 'n-none', icon('mail-dot'), el('strong', '', `Nothing unread in ${view}`), el('span', '', 'What you have read is still here.'))
+    : el('div', 'n-none', icon('reply'), el('strong', '', 'Nothing needs a reply'), el('span', '', 'Everything else is still here.')));
+  /// The reader, with nothing open.
+  function idle() {
+    const unread = inView().filter((mail) => mail.unread).length;
+    const hint = (words, ...keys) => el('span', '', ...keys.map((key) => el('kbd', '', key)), words);
+    return stage(view, unread ? `${unread === 1 ? 'One' : unread} unread conversation${unread === 1 ? '' : 's'}.` : 'Nothing unread.',
+      el('div', 'n-hints', hint('Move', 'J', 'K'), hint('Open', icon('key-enter')), hint('Compose', 'C')));
+  }
+  /// Inbox Zero: the sun from six to six, then the moon, as high as the clock puts it.
+  function zero() {
+    const now = new Date();
+    const hours = now.getHours() + now.getMinutes() / 60;
+    const sun = hours >= 6 && hours < 18;
+    const height = Math.sin(Math.PI * ((hours + (sun ? 18 : 6)) % 24) / 12);
+    let seed = 7;
+    const random = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
+    const stars = Array.from({ length: 48 }, () => {
+      const [x, y, light] = [random(), random() * 0.42, 0.2 + random() * 0.6];
+      const star = el('i', light > 0.7 ? 'big' : '');
+      star.style.left = `${x * 100}%`;
+      star.style.top = `${y * 100}%`;
+      star.style.opacity = light * (sun ? 1 - height : 1);
+      return star;
+    });
+    const body = el('div', `n-body ${sun ? 'is-sun' : 'is-moon'}`, sun ? null : icon('crescent'));
+    body.style.top = `calc(${100 - 50 * height}% + ${8 * height}px)`;
+    const day = now.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
+    const node = el('div', 'n-zero', ...stars, el('div', 'n-sky', body, el('span', 'n-over', day)), el('div', 'n-horizon'),
+      el('div', 'n-below', el('span', 'n-over', THOUGHTS[now.getDay()])),
+      press('n-glass', 'Write a message', () => compose(), icon('draft'), 'Compose', el('kbd', '', 'C')));
+    node.setAttribute('role', 'status');
+    node.setAttribute('aria-label', 'Inbox zero.');
+    return node;
   }
   function drawList() {
+    if (!inView().length) {
+      list.replaceChildren(empty());
+      return;
+    }
     const tabs = [['All', 'inbox'], ['Unread', 'mail-dot'], ['Needs reply', 'reply']].map(([name, picture]) => {
       const count = name === 'All' ? 0 : inView().filter((mail) => (name === 'Unread' ? mail.unread : mail.reply)).length;
-      const button = press(`n-tab ${tab === name ? 'on' : ''} ${name === 'Needs reply' ? 'late' : ''}`, null, () => {
-        tab = name;
-        draw();
-      }, icon(picture), name, count ? el('em', '', String(count)) : null);
+      const button = press(`n-tab ${tab === name ? 'on' : ''} ${name === 'Needs reply' ? 'late' : ''}`, null, () => filter(name), icon(picture), name, count ? el('em', '', String(count)) : null);
       button.setAttribute('aria-pressed', String(tab === name));
       return button;
     });
@@ -186,7 +248,7 @@ export function replica(host, { live = true } = {}) {
       const some = shown.filter((mail) => mail.week === week);
       if (some.length) rows.append(el('div', 'n-day', words), ...some.map(row));
     }
-    if (!shown.length) rows.append(empty());
+    if (!shown.length) rows.append(nothing());
     const top = list.querySelector('.n-rows')?.scrollTop ?? 0;
     list.replaceChildren(el('div', 'n-bar', ...tabs, press('n-icon n-end', 'Write a message', () => compose(), icon('draft'))), rows);
     rows.scrollTop = top;
@@ -201,7 +263,7 @@ export function replica(host, { live = true } = {}) {
   function drawReader() {
     root.classList.toggle('bare', !inView().length);
     if (!open) {
-      reader.replaceChildren(empty());
+      reader.replaceChildren(inView().length ? idle() : empty());
       return;
     }
     const mail = open;
