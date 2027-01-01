@@ -1,0 +1,29 @@
+{
+  "name": "LaserWave",
+  "by": "j6k4m8",
+  "about": "Pink fades into cyan against pale lavender by day and deep plum by night.",
+  "palette_by": "Jared Jones",
+  "source": "https://github.com/Jaredk3nt/laserwave",
+  "light": {
+    "background": "#fcfafe",
+    "text": "#27212e",
+    "sidebar": "#f2ecf7",
+    "sidebar_text": "#3e3549",
+    "accent": "#b4217e",
+    "gradient_end": "#087481",
+    "alert": "#c5184d",
+    "star": "#906300",
+    "done": "#07755e"
+  },
+  "dark": {
+    "background": "#27212e",
+    "text": "#ffffff",
+    "sidebar": "#27212e",
+    "sidebar_text": "#dddddd",
+    "accent": "#eb64b9",
+    "gradient_end": "#40b4c4",
+    "alert": "#ff3e7b",
+    "star": "#ffe261",
+    "done": "#74dfc4"
+  }
+}
